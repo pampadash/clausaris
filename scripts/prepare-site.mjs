@@ -2,6 +2,7 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
 export const pages=[
  ['index.html','', 'CLAUSARIS — Contratos e documentos','Componha minutas de contratos e documentos, consulte cláusulas editáveis e organize revisões localmente. Clareza em cada compromisso.'],
  ['termos/index.html','termos/index.html','Termos de Uso e Serviço — CLAUSARIS','Condições de uso da ferramenta gratuita de composição documental.'],
@@ -15,7 +16,7 @@ export function parseBase(value){
  return u;
 }
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-export function metadata(html,page,base){
+export function metadata(html,page,base,hasImage=false){
  const [file,path,title,description]=page;
  if(!html.includes('</head>'))throw Error('Head ausente: '+file);
  // Idempotente: retira somente metadados geridos por este script.
@@ -24,13 +25,16 @@ export function metadata(html,page,base){
  .replace(/<meta\s+name="robots"[^>]*>/gi,'')
  .replace(/<title>[^<]*<\/title>/i,'<title>'+escape(title)+' · prévia</title>');
  const tags=['<meta name="robots" content="noindex,nofollow">','<meta name="description" content="'+escape(description)+'">','<meta property="og:type" content="website">','<meta property="og:locale" content="pt_BR">','<meta property="og:site_name" content="CLAUSARIS">','<meta property="og:title" content="'+escape(title)+'">','<meta property="og:description" content="'+escape(description)+'">','<meta name="twitter:card" content="summary">'];
- if(base){const url=escape(new URL(path,base).href);tags.push('<link rel="canonical" href="'+url+'">','<meta property="og:url" content="'+url+'">');}
+ if(base){const url=escape(new URL(path,base).href);tags.push('<link rel="canonical" href="'+url+'">','<meta property="og:url" content="'+url+'">');if(hasImage){const image=escape(new URL('og.png',base).href);tags[tags.length-3]='<meta name="twitter:card" content="summary_large_image">';tags.push('<meta property="og:image" content="'+image+'">','<meta property="og:image:type" content="image/png">','<meta property="og:image:width" content="1200">','<meta property="og:image:height" content="630">','<meta property="og:image:alt" content="CLAUSARIS — Contratos e documentos">','<meta name="twitter:image" content="'+image+'">');}}
  return html.replace('</head>','<!-- SEO CLAUSARIS -->\n'+tags.join('\n')+'\n<!-- /SEO CLAUSARIS -->\n</head>');
 }
 export function prepare(dir='dist',value=process.env.CLAUSARIS_PUBLIC_BASE){
  if(process.env.CLAUSARIS_RELEASE==='1')throw Error('Produção bloqueada: versão estável, hospedagem, vigência jurídica, imagem OG e homologação ainda exigem confirmação.');
  const base=parseBase(value);
- const output=pages.map(page=>{const file=resolve(dir,page[0]);return [file,metadata(readFileSync(file,'utf8'),page,base)];});
+ const imagePath=resolve(dir,'og.png');
+ const hasImage=existsSync(imagePath);
+ if(hasImage){const png=readFileSync(imagePath);if(createHash('sha256').update(png).digest('hex')!=='1c4c47ff40292eb0461dc4b582bfcbbb59de6ae143ec74d7e4f29c670cb6196f')throw Error('Imagem OG diferente da versão conferida.');}
+ const output=pages.map(page=>{const file=resolve(dir,page[0]);return [file,metadata(readFileSync(file,'utf8'),page,base,hasImage)];});
  for(const [file,html] of output)writeFileSync(file,html);
  writeFileSync(resolve(dir,'robots.txt'),'User-agent: *\nDisallow: /\n');
  writeFileSync(resolve(dir,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n');
