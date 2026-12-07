@@ -33,3 +33,9 @@ Correção reportada pelo responsável: CTAs jurídicos não navegavam. Links ex
 ## 0.12.0 — 07/12/2026
 
 0.11.0 aprovada. Preparada homologação do PDF V1/V2, inventário e CI manual; minutas jurídicas atualizadas para hospedagem candidata e risco de origem compartilhada. Sem publicação. Repositório não localizado pelo conector, que não oferece criação. Lockfile e build real pendentes.
+
+## Homologação local e sincronização inicial — 07/12/2026
+
+Fonte: terminal PowerShell e três PDFs sintéticos enviados pelo responsável. No Windows, 54/54 testes, tsc/Vite e check:build aprovados; PDFs V1 (2 páginas), V2 (2) e V2 multipágina (7) gerados e conferidos visualmente; npm audit --omit=dev reportou zero vulnerabilidades. Repositório privado criado e main sincronizada no commit affb7f35f6d9783b579edc9151cb7b0f18db4e6f, incluindo lockfile. Não há execução CI disparada por push: workflow manual condicionado a custo zero. Não confundir execução local com CI aprovada.
+
+Pendências: brotli 2.2.0 e dfa 2.0.0 declaram MIT no lockfile e nas referências upstream (https://www.npmjs.com/package/brotli e https://www.npmjs.com/package/dfa), mas avisos completos das versões exatas ainda precisam ser obtidos e revisados. Não dispensar o controle, não inventar atribuição nem substituir dependências sem necessidade. Aviso reveal.js é de empacotamento de script clássico estático; não é falha do build. Chunks de PDF são carregados separadamente. Branch fix/preparacao-release protege SVG original contra normalização e inclui inventário no dist somente quando verificação não encontra pendências. Gate de release permanece fechado. Antes de publicar, revisar histórico para informações não destinadas ao público, contato/identificação, documentos jurídicos, origem compartilhada, elegibilidade de hospedagem, navegador e custo CI. Nenhum deploy, alteração de visibilidade ou release efetuado.
