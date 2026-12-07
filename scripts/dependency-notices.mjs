@@ -2,6 +2,7 @@
 import {readFileSync,existsSync,readdirSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
+import {robotoNotice} from './roboto-notice.mjs';
 const inspected={
  'brotli@2.2.0':'de6813acfdd0af04ab28fe1066f82107d91ad6d3bc90d5fd76f7966b87149df5',
  'dfa@2.0.0':'b068091882ea900078f7d5abe86c5cd15a6a1145a3e9d1c8beed55c527d1c463',
@@ -56,6 +57,7 @@ if(supplemental){
   }
  }catch(e){unresolved.push('Avisos suplementares: '+e.message);}
 }
+try{lines.push(robotoNotice());}catch(e){unresolved.push('Roboto: '+e.message);}
 lines.push('\nPENDÊNCIAS AUTOMÁTICAS DE INVENTÁRIO:',...unresolved);
 lines.push('A ausência de pendências automáticas não dispensa revisão de licenças dos artefatos efetivamente distribuídos.');
 mkdirSync('test-results',{recursive:true});writeFileSync('test-results/dependency-notices.txt',lines.join('\n'));
