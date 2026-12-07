@@ -1,6 +1,6 @@
 {
   "name": "clausaris",
-  "version": "0.12.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "license": "UNLICENSED",
@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/prepare-site.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "validate": "npm test && npm run build && npm run check:build",
@@ -17,7 +17,8 @@
     "check:build": "node scripts/check-build.mjs",
     "test:pdf": "node --experimental-strip-types scripts/smoke-pdf.mjs",
     "validate:full": "npm run validate && npm run test:pdf && npm run check:licenses",
-    "check:licenses": "node scripts/dependency-notices.mjs"
+    "check:licenses": "node scripts/dependency-notices.mjs",
+    "build:release": "npm run validate:full && node scripts/production-site.mjs && npm run check:release"
   },
   "dependencies": {
     "react": "^19.0.0",

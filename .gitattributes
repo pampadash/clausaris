@@ -1,0 +1,4 @@
+# Padroniza finais de linha entre Windows e CI.
+* text=auto eol=lf
+# Símbolo oficial: preservar bytes e hash, inclusive no checkout.
+public/clausaris.svg -text

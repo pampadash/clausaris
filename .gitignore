@@ -11,3 +11,6 @@ clausaris-*.json
 *.zip
 test-results/
 playwright-report/
+
+# Configuração local de autorização e homologação de lançamento
+release-config.json
