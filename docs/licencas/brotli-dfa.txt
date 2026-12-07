@@ -1,0 +1,58 @@
+# Avisos suplementares — versões examinadas
+
+Fonte: cópia dos diretórios instalados, recebida em 07/12/2026, e metadados npm. Não é uma declaração de titularidade feita pelos autores nem parecer jurídico.
+
+## brotli 2.2.0
+Autor identificado nos metadados: Devon Govett. MIT declarada no README e package.json; não há arquivo LICENSE nem linha de copyright própria do pacote. Commit informado pelo npm: b382e31f2aec134a22003303c1e8aaa8bfe9ea43. https://github.com/devongovett/brotli.js
+
+Os seguintes arquivos preservam o aviso abaixo: dec/bit_reader.js, dec/context.js, dec/decode.js, dec/dictionary-data.js, dec/dictionary.js, dec/prefix.js, dec/transform.js.
+
+Copyright 2013 Google Inc. All Rights Reserved.
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Texto integral Apache-2.0: arquivo Apache-2.0.txt, incorporado ao inventário.
+Referência adicional do projeto Brotli original: https://github.com/google/brotli/blob/master/LICENSE
+Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
+A licença MIT do projeto original não substitui os cabeçalhos Apache dos arquivos examinados.
+
+O arquivo build/encode.js contém código gerado por Emscripten, sem identificação da versão do compilador. Atribuição upstream conservadora: Copyright (c) 2010-2014 Emscripten authors, see AUTHORS file. https://emscripten.org/docs/introducing_emscripten/emscripten_license.html
+A distribuição efetiva do encoder e de suas bibliotecas incorporadas ainda requer conferência do bundle; não inferir a composição exata a partir do nome do pacote.
+
+## dfa 2.0.0
+Autor identificado nos metadados: Devon Govett. MIT declarada no README e package.json; sem arquivo LICENSE ou linha própria de copyright. Commit informado pelo npm: 0205982a2a4fff76a43ca0b678460925b409e1e9. https://github.com/devongovett/dfa
+
+O source map de dist/compile.js identifica código gerado por PEG.js 0.10.0.
+Copyright (c) 2010-2016 David Majda
+Fonte do aviso MIT: https://raw.githubusercontent.com/pegjs/pegjs/v0.10.0/LICENSE
+
+## MIT — texto da licença declarada e dos avisos acima
+As atribuições de Devon Govett são baseadas nos metadados publicados; não foi encontrada uma linha original de copyright do pacote, e não se inventa ano ou titularidade.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Limite desta revisão
+Suplemento vinculado às versões e à impressão digital de todos os arquivos recebidos. Não comprova a completude dos avisos da distribuição final do pdfmake, incluindo fontes embutidas e componentes pré-empacotados. Conferir antes da autorização de release. Não aplicar a novas versões automaticamente.
