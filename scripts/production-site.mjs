@@ -15,7 +15,8 @@ export function releaseBase(value){
  if(u.protocol!=='https:'||!/^([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)\.pages\.dev$/.test(u.hostname)||u.pathname!=='/'||u.username||u.password||u.port||u.search||u.hash)throw Error('Informe o subdomínio de produção Pages confirmado, HTTPS e barra final.');
  return u;
 }
-export function productionPage(html,page,base){
+export const privacyPending='A base legal proposta para tratamentos estritamente necessários é o legítimo interesse, sujeito à avaliação de necessidade, proporcionalidade e direitos dos titulares; obrigações legais aplicáveis serão observadas. A disponibilização não pressupõe que todo tratamento seja realizado no Brasil. As transferências internacionais, quando configuradas nos termos da LGPD, exigem mecanismo válido do art. 33 e da regulamentação da ANPD. A aplicabilidade contratual e o mecanismo específico devem ser confirmados antes da vigência.';
+export function productionPage(html,page,base,privacyStatement=''){
  const [file,path]=page;
  const canonical=path.replace(/index\.html$/,'');
  let out=metadata(html,[file,canonical,page[2],page[3]],base,true)
@@ -26,12 +27,17 @@ export function productionPage(html,page,base){
   if(!out.includes(notice)||!pair||!out.includes(pair[0]))throw Error('Marcador jurídico inesperado: '+file);
   out=out.replace(notice,'Versão 1.0.0 · Vigência a partir da publicação oficial.').replace(pair[0],pair[1]);
  }
+ if(file==='privacidade/index.html'){
+  if(!out.includes(privacyPending)||typeof privacyStatement!=='string'||privacyStatement.trim().length<60||/[<>]/.test(privacyStatement))throw Error('Texto de privacidade definitivo não confirmado.');
+  out=out.replace(privacyPending,()=>privacyStatement.replaceAll('&','&amp;'));
+ }
+ if(file==='cookies/index.html')out=out.replace('A configuração e o comportamento efetivo da infraestrutura serão verificados na homologação.','A configuração e o comportamento da infraestrutura podem mudar; esta página será atualizada quando necessário.');
  if(/noindex|NÃO VIGENTE|MINUTA PARA REVISÃO/i.test(out))throw Error('Página ainda marcada como prévia: '+file);
  return out;
 }
 export function productionConfig(config,version){
  if(version!=='1.0.0')throw Error('Versão candidata não pode gerar produção.');
- if(!config||config.provider!=='cloudflare-pages'||config.staticOnly!==true||config.zeroCostConfirmed!==true||config.privacyReviewed!==true||config.legalApproved!==true||config.browserValidated!==true||config.publishAuthorized!==true||typeof config.ciRun!=='string'||!/^https:\/\/github\.com\/pampadash\/clausaris\/actions\/runs\/[0-9]+$/.test(config.ciRun))throw Error('Configuração de lançamento incompleta: CI, hospedagem, privacidade, navegador e autorização.');
+ if(!config||config.provider!=='cloudflare-pages'||config.staticOnly!==true||config.zeroCostConfirmed!==true||config.privacyReviewed!==true||config.legalApproved!==true||config.browserValidated!==true||config.publishAuthorized!==true||typeof config.privacyStatement!=='string'||config.privacyStatement.trim().length<60||/[<>]/.test(config.privacyStatement)||typeof config.ciRun!=='string'||!/^https:\/\/github\.com\/pampadash\/clausaris\/actions\/runs\/[0-9]+$/.test(config.ciRun))throw Error('Configuração de lançamento incompleta: CI, hospedagem, privacidade, navegador e autorização.');
  return releaseBase(config.base);
 }
 const read=p=>readFileSync(p,'utf8');
@@ -60,7 +66,7 @@ export function prepareProduction(dir,config,version){
  if(createHash('sha256').update(image).digest('hex')!=='1c4c47ff40292eb0461dc4b582bfcbbb59de6ae143ec74d7e4f29c670cb6196f')throw Error('Imagem OG não conferida.');
  const notices=read(resolve(dir,'third-party-notices.txt'));
  if(!notices.includes('Roboto')||!notices.includes('Apache License')||!notices.includes('PENDÊNCIAS AUTOMÁTICAS DE INVENTÁRIO:\nA ausência'))throw Error('Inventário de licenças incompleto.');
- const outputs=pages.map(p=>[resolve(dir,p[0]),productionPage(read(resolve(dir,p[0])),p,base)]);
+ const outputs=pages.map(p=>[resolve(dir,p[0]),productionPage(read(resolve(dir,p[0])),p,base,config.privacyStatement)]);
  const urls=pages.map(p=>new URL(p[1].replace(/index\.html$/,''),base).href);
  const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n';
  for(const [p,h] of outputs)writeFileSync(p,h);
