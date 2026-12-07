@@ -1,3 +1,9 @@
+## 1.0.0 — candidato ao lançamento (07/12/2026)
+
+- Prepara distribuição estática Cloudflare Pages, cabeçalhos de proteção, 404 e SEO definitivo condicionado à configuração local aprovada.
+- Atualiza textos-base de privacidade e cookies para o provedor escolhido. Mantém prévia não vigente e não indexável no build padrão.
+- Preserva funcionalidades, dependências, formatos de dados, PDF e estética. Sem tag, deploy ou alteração de visibilidade.
+
 ## 1.0.0-rc.1 — 07/12/2026
 
 - Prepara candidato estável com versão única no package.json, lockfile e interface; dependências preservadas.
