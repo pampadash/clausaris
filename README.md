@@ -1,6 +1,6 @@
 # CLAUSARIS — CONTRATOS E DOCUMENTOS
 
-Versão candidata 0.12.0 (prévia não destinada à publicação). Composição documental local, biblioteca de 40 minutas e guia educativo. React, TypeScript, Vite e IndexedDB. Sem backend, conta ou serviço pago. Código proprietário; não publicar esta prévia. Os modelos são minutas sem revisão jurídica profissional.
+Versão candidata 1.0.0-rc.1 (prévia não destinada à publicação). Composição documental local, biblioteca de 40 minutas e guia educativo. React, TypeScript, Vite e IndexedDB. Sem backend, conta ou serviço pago. Código proprietário; não publicar esta prévia. Os modelos são minutas sem revisão jurídica profissional.
 
 ## Visualizar no Windows
 
@@ -46,4 +46,4 @@ Consulte [roteiro de homologação e repositório](docs/HOMOLOGACAO-RELEASE.md).
 
 ## Responsável e contato
 
-Idealização, autoria, desenvolvimento e design: Yan William Veloso da Costa (Amarath Pampadash). Contato institucional: [yanveloso1611@gmail.com](mailto:yanveloso1611@gmail.com) · +55 (91) 9 8074-2854. Os mesmos dados constam das três minutas jurídicas. Não envie documentos de clientes ou dados sigilosos por esses canais sem necessidade. Licença proprietária candidata; avisos de terceiros gerados em `dist/third-party-notices.txt` após verificação. Identificação e canais confirmados; conteúdo jurídico integral e hospedagem ainda sujeitos à aprovação.
+Idealização, autoria, desenvolvimento e design: Yan William Veloso da Costa (Amarath Pampadash). Contato institucional: [yanveloso1611@gmail.com](mailto:yanveloso1611@gmail.com) · +55 (91) 9 8074-2854. Os mesmos dados constam das três minutas jurídicas. Não envie documentos de clientes ou dados sigilosos por esses canais sem necessidade. Licença proprietária aprovada como base para publicação; avisos de terceiros gerados em `dist/third-party-notices.txt` após verificação. Identificação, canais, textos jurídicos e licença aprovados como base; vigência e publicação condicionadas à hospedagem e à homologação.
