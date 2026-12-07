@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: identificadores de cláusulas únicos
+ok 1 - identificadores de cláusulas únicos
+  ---
+  duration_ms: 0.771257
+  type: 'test'
+  ...
+# Subtest: rascunho incompleto não emite
+ok 2 - rascunho incompleto não emite
+  ---
+  duration_ms: 2.223866
+  type: 'test'
+  ...
+# Subtest: variáveis desconhecidas preservadas
+ok 3 - variáveis desconhecidas preservadas
+  ---
+  duration_ms: 0.099518
+  type: 'test'
+  ...
+# Subtest: resolução de parâmetros
+ok 4 - resolução de parâmetros
+  ---
+  duration_ms: 0.147269
+  type: 'test'
+  ...
+# Subtest: relação de consumo gera aviso
+ok 5 - relação de consumo gera aviso
+  ---
+  duration_ms: 0.330321
+  type: 'test'
+  ...
+# Subtest: emissão preserva bytes e encadeia revisão
+ok 6 - emissão preserva bytes e encadeia revisão
+  ---
+  duration_ms: 6.659058
+  type: 'test'
+  ...
+# Subtest: backup adulterado rejeitado
+ok 7 - backup adulterado rejeitado
+  ---
+  duration_ms: 1.779084
+  type: 'test'
+  ...
+# Subtest: backup com vínculo inconsistente rejeitado
+ok 8 - backup com vínculo inconsistente rejeitado
+  ---
+  duration_ms: 2.037668
+  type: 'test'
+  ...
+# Subtest: limite de revisões
+ok 9 - limite de revisões
+  ---
+  duration_ms: 2.48257
+  type: 'test'
+  ...
+# Subtest: limite de grupos
+ok 10 - limite de grupos
+  ---
+  duration_ms: 3.012698
+  type: 'test'
+  ...
+# Subtest: tipo inválido
+ok 11 - tipo inválido
+  ---
+  duration_ms: 0.258284
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.390276

@@ -1,0 +1,10 @@
+# Modelo PDF V2 — referência aprovada
+
+Aprovação do responsável: 07/12/2026, conversa CLAUSARIS. Referência editável `clausaris-modelo-documental-proposta.docx`, SHA-256 `a9929096d7208e31e079cdace14f68d990e3e96af18c24de0037d2f4cb2efc51`. Não redistribuir o DOCX como fonte do runtime; a composição é implementada no motor PDF.
+
+- A4 retrato, margens 51 pt laterais, 46,75 pt superior, 49,6 pt inferior. Cabeçalho discreto à direita, título 23 pt, identificação 12 pt, regra horizontal, emissão declarada. Duas colunas: contratante à esquerda, contratado à direita; demais instrumentos usam destinatário/emissor.
+- Seções 01 identificação, 02 referências, 03 objeto, 04 condições, 05 disposições, 06 formalização. Numeração estável do modelo; seções opcionais vazias omitidas. Cláusulas numeradas pela ordem atual, texto longo paginado. Rodapé com ID, revisão e página/total. Sem logo obrigatório do prestador; o Word aprovado não o inclui.
+- Campos novos: `party.qualification` e `draft.formalization` opcionais, com limites e comparação entre versões. Não inferir data ou local de assinatura. Campos de formalização são linhas em branco, não assinaturas.
+- Novas emissões usam `documentVersion: 2`. Registros anteriores sem este campo usam a definição histórica V1; não inserir campos nos snapshots importados nem reserializar conteúdo para migração. SHA-256 continua limitado a JSON.stringify(record) em UTF-8, não ao PDF. Backup mantém o formato documentos-local/2 com campos opcionais compatíveis com dados anteriores; versões antigas do aplicativo não aceitam necessariamente os novos backups.
+- A fonte provisória do pdfmake (Roboto) permanece; Arial não será redistribuída. A equivalência visual final e as quebras multipágina precisam ser homologadas com o motor efetivo. Nenhuma garantia de equivalência pixel a pixel.
+- A emissão permanece uma minuta. Não comprova assinatura, aceite ou validade jurídica. A impressão do navegador é alternativa, não reproduz necessariamente a paginação do PDF V2.

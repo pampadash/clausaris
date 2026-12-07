@@ -1,0 +1,260 @@
+
+> clausaris@0.7.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+TAP version 13
+# (node:2673) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: conferência identifica campos obrigatórios e não confunde avisos com erros
+ok 1 - conferência identifica campos obrigatórios e não confunde avisos com erros
+  ---
+  duration_ms: 2.358755
+  type: 'test'
+  ...
+# Subtest: conferência reconhece referências preenchidas
+ok 2 - conferência reconhece referências preenchidas
+  ---
+  duration_ms: 0.290639
+  type: 'test'
+  ...
+# Subtest: seções omitem referências vazias e numeram cláusulas em ordem
+ok 3 - seções omitem referências vazias e numeram cláusulas em ordem
+  ---
+  duration_ms: 0.313314
+  type: 'test'
+  ...
+# Subtest: definição PDF preserva a minuta e a revisão sem afirmar aceite
+ok 4 - definição PDF preserva a minuta e a revisão sem afirmar aceite
+  ---
+  duration_ms: 5.608787
+  type: 'test'
+  ...
+# Subtest: hash SHA-256 é dos bytes serializados do registro, não do PDF
+ok 5 - hash SHA-256 é dos bytes serializados do registro, não do PDF
+  ---
+  duration_ms: 11.398655
+  type: 'test'
+  ...
+# (node:2674) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: biblioteca com IDs únicos
+ok 6 - biblioteca com IDs únicos
+  ---
+  duration_ms: 3.75853
+  type: 'test'
+  ...
+# Subtest: emissão incompleta bloqueada
+ok 7 - emissão incompleta bloqueada
+  ---
+  duration_ms: 2.69301
+  type: 'test'
+  ...
+# Subtest: emissão não constitui assinatura
+ok 8 - emissão não constitui assinatura
+  ---
+  duration_ms: 1.701902
+  type: 'test'
+  ...
+# Subtest: snapshot e cadeia de revisões
+ok 9 - snapshot e cadeia de revisões
+  ---
+  duration_ms: 0.540597
+  type: 'test'
+  ...
+# Subtest: backup roundtrip
+ok 10 - backup roundtrip
+  ---
+  duration_ms: 1.064229
+  type: 'test'
+  ...
+# Subtest: backup malformado rejeitado
+ok 11 - backup malformado rejeitado
+  ---
+  duration_ms: 0.11926
+  type: 'test'
+  ...
+# Subtest: duplicata de registro rejeitada
+ok 12 - duplicata de registro rejeitada
+  ---
+  duration_ms: 0.541328
+  type: 'test'
+  ...
+# Subtest: revisão adulterada estruturalmente rejeitada
+ok 13 - revisão adulterada estruturalmente rejeitada
+  ---
+  duration_ms: 0.511954
+  type: 'test'
+  ...
+# Subtest: limite de 10 revisões
+ok 14 - limite de 10 revisões
+  ---
+  duration_ms: 5.16831
+  type: 'test'
+  ...
+# Subtest: limite de grupos
+ok 15 - limite de grupos
+  ---
+  duration_ms: 11.647031
+  type: 'test'
+  ...
+# Subtest: campo excedente não aceito
+ok 16 - campo excedente não aceito
+  ---
+  duration_ms: 0.264299
+  type: 'test'
+  ...
+# Subtest: IDs de cláusulas duplicados bloqueiam emissão
+ok 17 - IDs de cláusulas duplicados bloqueiam emissão
+  ---
+  duration_ms: 0.120683
+  type: 'test'
+  ...
+# Subtest: lixeira preserva todas as versões e cadeias
+ok 18 - lixeira preserva todas as versões e cadeias
+  ---
+  duration_ms: 0.965329
+  type: 'test'
+  ...
+# Subtest: lixeira libera vaga; restauração não excede limite
+ok 19 - lixeira libera vaga; restauração não excede limite
+  ---
+  duration_ms: 16.002062
+  type: 'test'
+  ...
+# Subtest: purga exclusiva da lixeira, com novo ID no rascunho relacionado
+ok 20 - purga exclusiva da lixeira, com novo ID no rascunho relacionado
+  ---
+  duration_ms: 0.750795
+  type: 'test'
+  ...
+# Subtest: migração v1 preserva snapshots
+ok 21 - migração v1 preserva snapshots
+  ---
+  duration_ms: 0.27792
+  type: 'test'
+  ...
+# Subtest: grupo dividido é rejeitado
+ok 22 - grupo dividido é rejeitado
+  ---
+  duration_ms: 0.409849
+  type: 'test'
+  ...
+# Subtest: duplicação isola conteúdo e identidade
+ok 23 - duplicação isola conteúdo e identidade
+  ---
+  duration_ms: 0.118939
+  type: 'test'
+  ...
+# Subtest: modelos de todos os tipos são estruturalmente válidos
+ok 24 - modelos de todos os tipos são estruturalmente válidos
+  ---
+  duration_ms: 0.31734
+  type: 'test'
+  ...
+# Subtest: guia cobre cada cláusula uma vez com significado e exemplo
+ok 25 - guia cobre cada cláusula uma vez com significado e exemplo
+  ---
+  duration_ms: 0.144148
+  type: 'test'
+  ...
+# Subtest: paginação limita a dez itens e não perde registros
+ok 26 - paginação limita a dez itens e não perde registros
+  ---
+  duration_ms: 0.236878
+  type: 'test'
+  ...
+# (node:2675) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Palco V11 limita progresso e preserva quatro capítulos
+ok 27 - Palco V11 limita progresso e preserva quatro capítulos
+  ---
+  duration_ms: 7.645995
+  type: 'test'
+  ...
+# Subtest: Símbolo percorre centro, direita, esquerda e direita com rotação contínua
+ok 28 - Símbolo percorre centro, direita, esquerda e direita com rotação contínua
+  ---
+  duration_ms: 0.401827
+  type: 'test'
+  ...
+# Subtest: Quadros intermediários e opacidades são finitos e limitados
+ok 29 - Quadros intermediários e opacidades são finitos e limitados
+  ---
+  duration_ms: 2.997379
+  type: 'test'
+  ...
+# Subtest: Interpolação converge sem ultrapassar destino
+ok 30 - Interpolação converge sem ultrapassar destino
+  ---
+  duration_ms: 0.341927
+  type: 'test'
+  ...
+# Subtest: Símbolo original permanece inalterado
+ok 31 - Símbolo original permanece inalterado
+  ---
+  duration_ms: 1.193063
+  type: 'test'
+  ...
+# (node:2706) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Fade inferior no início, ambos no meio e superior no fim
+ok 32 - Fade inferior no início, ambos no meio e superior no fim
+  ---
+  duration_ms: 1.262528
+  type: 'test'
+  ...
+# Subtest: Sem fade em painel sem overflow, mobile ou altura zero
+ok 33 - Sem fade em painel sem overflow, mobile ou altura zero
+  ---
+  duration_ms: 0.1788
+  type: 'test'
+  ...
+# Subtest: Tolerância subpixel e overscroll
+ok 34 - Tolerância subpixel e overscroll
+  ---
+  duration_ms: 0.174443
+  type: 'test'
+  ...
+# Subtest: Favicon possui variantes estáticas e fallback adaptativo com a mesma geometria
+ok 35 - Favicon possui variantes estáticas e fallback adaptativo com a mesma geometria
+  ---
+  duration_ms: 0.704225
+  type: 'test'
+  ...
+# Subtest: Identidade aprovada e remoção do indicador de progresso
+ok 36 - Identidade aprovada e remoção do indicador de progresso
+  ---
+  duration_ms: 0.436079
+  type: 'test'
+  ...
+# Subtest: Hero apresenta três camadas documentais distintas e apenas duas marcas discretas de margem
+ok 37 - Hero apresenta três camadas documentais distintas e apenas duas marcas discretas de margem
+  ---
+  duration_ms: 0.376869
+  type: 'test'
+  ...
+# Subtest: Hero pausa quadros fora do palco e evita atualizações repetidas e movimento por cursor
+ok 38 - Hero pausa quadros fora do palco e evita atualizações repetidas e movimento por cursor
+  ---
+  duration_ms: 0.31094
+  type: 'test'
+  ...
+# Subtest: Fade-up, blur limitado e respiro dos botões permanecem definidos
+ok 39 - Fade-up, blur limitado e respiro dos botões permanecem definidos
+  ---
+  duration_ms: 1.036327
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 353.919289
+
+Sintaxe TS/TSX: 16 arquivos; CSS: 2 arquivos — aprovados.
+Fixture DOM isolada em Chromium: 1366x768, 1024x600, 390x844; quatro capítulos em cada tamanho; sem overflow horizontal ou recorte das camadas nos pontos testados; espaçamento texto/CTA 15–30 px; movimento reduzido OK. Sem React, fontes instaladas ou navegação integral nesta fixture.
+npm ping: EAI_AGAIN registry.npmjs.org. Build integral não executado.

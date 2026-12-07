@@ -1,0 +1,350 @@
+
+> clausaris@0.12.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+TAP version 13
+# (node:8101) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: conferência identifica campos obrigatórios e não confunde avisos com erros
+ok 1 - conferência identifica campos obrigatórios e não confunde avisos com erros
+  ---
+  duration_ms: 1.868003
+  type: 'test'
+  ...
+# Subtest: conferência reconhece referências preenchidas
+ok 2 - conferência reconhece referências preenchidas
+  ---
+  duration_ms: 0.247324
+  type: 'test'
+  ...
+# Subtest: seções omitem referências vazias e numeram cláusulas em ordem
+ok 3 - seções omitem referências vazias e numeram cláusulas em ordem
+  ---
+  duration_ms: 0.314305
+  type: 'test'
+  ...
+# Subtest: definição PDF preserva a minuta e a revisão sem afirmar aceite
+ok 4 - definição PDF preserva a minuta e a revisão sem afirmar aceite
+  ---
+  duration_ms: 1.564494
+  type: 'test'
+  ...
+# Subtest: hash SHA-256 é dos bytes serializados do registro, não do PDF
+ok 5 - hash SHA-256 é dos bytes serializados do registro, não do PDF
+  ---
+  duration_ms: 7.304991
+  type: 'test'
+  ...
+# Subtest: alerta sobre arrependimento quando há módulo de cancelamento sem disposição específica
+ok 6 - alerta sobre arrependimento quando há módulo de cancelamento sem disposição específica
+  ---
+  duration_ms: 0.322307
+  type: 'test'
+  ...
+# Subtest: compatibilidade e SEO não dispensam acessibilidade e entregáveis verificáveis
+ok 7 - compatibilidade e SEO não dispensam acessibilidade e entregáveis verificáveis
+  ---
+  duration_ms: 0.272411
+  type: 'test'
+  ...
+# Subtest: V2 contém a ordem das partes do Word, qualificação e formalização
+ok 8 - V2 contém a ordem das partes do Word, qualificação e formalização
+  ---
+  duration_ms: 0.461838
+  type: 'test'
+  ...
+# Subtest: V2 omite campos opcionais vazios sem simular local ou data
+ok 9 - V2 omite campos opcionais vazios sem simular local ou data
+  ---
+  duration_ms: 0.775812
+  type: 'test'
+  ...
+# Subtest: registro V1 continua com layout anterior e sem título V2
+ok 10 - registro V1 continua com layout anterior e sem título V2
+  ---
+  duration_ms: 0.800931
+  type: 'test'
+  ...
+# (node:8102) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: biblioteca com IDs únicos
+ok 11 - biblioteca com IDs únicos
+  ---
+  duration_ms: 3.127066
+  type: 'test'
+  ...
+# Subtest: emissão incompleta bloqueada
+ok 12 - emissão incompleta bloqueada
+  ---
+  duration_ms: 2.828284
+  type: 'test'
+  ...
+# Subtest: emissão não constitui assinatura
+ok 13 - emissão não constitui assinatura
+  ---
+  duration_ms: 1.384643
+  type: 'test'
+  ...
+# Subtest: snapshot e cadeia de revisões
+ok 14 - snapshot e cadeia de revisões
+  ---
+  duration_ms: 0.589751
+  type: 'test'
+  ...
+# Subtest: backup roundtrip
+ok 15 - backup roundtrip
+  ---
+  duration_ms: 1.143609
+  type: 'test'
+  ...
+# Subtest: backup malformado rejeitado
+ok 16 - backup malformado rejeitado
+  ---
+  duration_ms: 0.159861
+  type: 'test'
+  ...
+# Subtest: duplicata de registro rejeitada
+ok 17 - duplicata de registro rejeitada
+  ---
+  duration_ms: 0.57572
+  type: 'test'
+  ...
+# Subtest: revisão adulterada estruturalmente rejeitada
+ok 18 - revisão adulterada estruturalmente rejeitada
+  ---
+  duration_ms: 0.584844
+  type: 'test'
+  ...
+# Subtest: limite de 10 revisões
+ok 19 - limite de 10 revisões
+  ---
+  duration_ms: 9.409381
+  type: 'test'
+  ...
+# Subtest: limite de grupos
+ok 20 - limite de grupos
+  ---
+  duration_ms: 7.293483
+  type: 'test'
+  ...
+# Subtest: campo excedente não aceito
+ok 21 - campo excedente não aceito
+  ---
+  duration_ms: 0.339803
+  type: 'test'
+  ...
+# Subtest: IDs de cláusulas duplicados bloqueiam emissão
+ok 22 - IDs de cláusulas duplicados bloqueiam emissão
+  ---
+  duration_ms: 0.221595
+  type: 'test'
+  ...
+# Subtest: lixeira preserva todas as versões e cadeias
+ok 23 - lixeira preserva todas as versões e cadeias
+  ---
+  duration_ms: 3.770368
+  type: 'test'
+  ...
+# Subtest: lixeira libera vaga; restauração não excede limite
+ok 24 - lixeira libera vaga; restauração não excede limite
+  ---
+  duration_ms: 7.785105
+  type: 'test'
+  ...
+# Subtest: purga exclusiva da lixeira, com novo ID no rascunho relacionado
+ok 25 - purga exclusiva da lixeira, com novo ID no rascunho relacionado
+  ---
+  duration_ms: 0.680618
+  type: 'test'
+  ...
+# Subtest: migração v1 preserva snapshots
+ok 26 - migração v1 preserva snapshots
+  ---
+  duration_ms: 0.410511
+  type: 'test'
+  ...
+# Subtest: grupo dividido é rejeitado
+ok 27 - grupo dividido é rejeitado
+  ---
+  duration_ms: 0.614178
+  type: 'test'
+  ...
+# Subtest: duplicação isola conteúdo e identidade
+ok 28 - duplicação isola conteúdo e identidade
+  ---
+  duration_ms: 0.212521
+  type: 'test'
+  ...
+# Subtest: modelos de todos os tipos são estruturalmente válidos
+ok 29 - modelos de todos os tipos são estruturalmente válidos
+  ---
+  duration_ms: 0.402088
+  type: 'test'
+  ...
+# Subtest: guia cobre cada cláusula uma vez com significado e exemplo
+ok 30 - guia cobre cada cláusula uma vez com significado e exemplo
+  ---
+  duration_ms: 0.227314
+  type: 'test'
+  ...
+# Subtest: paginação limita a dez itens e não perde registros
+ok 31 - paginação limita a dez itens e não perde registros
+  ---
+  duration_ms: 0.24472
+  type: 'test'
+  ...
+# Subtest: backup antigo não ganha novos campos nos registros e preserva bytes serializados
+ok 32 - backup antigo não ganha novos campos nos registros e preserva bytes serializados
+  ---
+  duration_ms: 0.979981
+  type: 'test'
+  ...
+# Subtest: novos campos respeitam limites e versão desconhecida é recusada
+ok 33 - novos campos respeitam limites e versão desconhecida é recusada
+  ---
+  duration_ms: 0.460095
+  type: 'test'
+  ...
+# (node:8103) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Palco V11 limita progresso e preserva quatro capítulos
+ok 34 - Palco V11 limita progresso e preserva quatro capítulos
+  ---
+  duration_ms: 2.034184
+  type: 'test'
+  ...
+# Subtest: Símbolo percorre centro, direita, esquerda e direita com rotação contínua
+ok 35 - Símbolo percorre centro, direita, esquerda e direita com rotação contínua
+  ---
+  duration_ms: 0.381056
+  type: 'test'
+  ...
+# Subtest: Quadros intermediários e opacidades são finitos e limitados
+ok 36 - Quadros intermediários e opacidades são finitos e limitados
+  ---
+  duration_ms: 1.960002
+  type: 'test'
+  ...
+# Subtest: Interpolação converge sem ultrapassar destino
+ok 37 - Interpolação converge sem ultrapassar destino
+  ---
+  duration_ms: 0.286152
+  type: 'test'
+  ...
+# Subtest: Símbolo original permanece inalterado
+ok 38 - Símbolo original permanece inalterado
+  ---
+  duration_ms: 0.830535
+  type: 'test'
+  ...
+# Subtest: escala V11 restaura largura e amplitude vertical sem modificar a trajetória
+ok 39 - escala V11 restaura largura e amplitude vertical sem modificar a trajetória
+  ---
+  duration_ms: 0.406425
+  type: 'test'
+  ...
+# (node:8134) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Rodapé aponta para arquivos HTML explícitos, usando base relativa
+ok 40 - Rodapé aponta para arquivos HTML explícitos, usando base relativa
+  ---
+  duration_ms: 2.286796
+  type: 'test'
+  ...
+# Subtest: Links institucionais resolvem sob raiz e subdiretório e retornam à aplicação
+ok 41 - Links institucionais resolvem sob raiz e subdiretório e retornam à aplicação
+  ---
+  duration_ms: 1.084139
+  type: 'test'
+  ...
+# Subtest: Entradas pontuais usam observador e respeitam preferência de movimento
+ok 42 - Entradas pontuais usam observador e respeitam preferência de movimento
+  ---
+  duration_ms: 0.746358
+  type: 'test'
+  ...
+# Subtest: Alvos não incluem o palco animado, painéis de rolagem ou documentos
+ok 43 - Alvos não incluem o palco animado, painéis de rolagem ou documentos
+  ---
+  duration_ms: 1.129176
+  type: 'test'
+  ...
+# (node:8145) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Fade inferior no início, ambos no meio e superior no fim
+ok 44 - Fade inferior no início, ambos no meio e superior no fim
+  ---
+  duration_ms: 1.062155
+  type: 'test'
+  ...
+# Subtest: Sem fade em painel sem overflow, mobile ou altura zero
+ok 45 - Sem fade em painel sem overflow, mobile ou altura zero
+  ---
+  duration_ms: 0.175245
+  type: 'test'
+  ...
+# Subtest: Tolerância subpixel e overscroll
+ok 46 - Tolerância subpixel e overscroll
+  ---
+  duration_ms: 0.139932
+  type: 'test'
+  ...
+# Subtest: Favicon possui variantes estáticas e fallback adaptativo com a mesma geometria
+ok 47 - Favicon possui variantes estáticas e fallback adaptativo com a mesma geometria
+  ---
+  duration_ms: 0.607999
+  type: 'test'
+  ...
+# Subtest: Identidade aprovada e remoção do indicador de progresso
+ok 48 - Identidade aprovada e remoção do indicador de progresso
+  ---
+  duration_ms: 0.227544
+  type: 'test'
+  ...
+# Subtest: Hero apresenta três camadas documentais distintas e apenas duas marcas discretas de margem
+ok 49 - Hero apresenta três camadas documentais distintas e apenas duas marcas discretas de margem
+  ---
+  duration_ms: 0.340484
+  type: 'test'
+  ...
+# Subtest: Hero pausa quadros fora do palco e evita atualizações repetidas e movimento por cursor
+ok 50 - Hero pausa quadros fora do palco e evita atualizações repetidas e movimento por cursor
+  ---
+  duration_ms: 0.227464
+  type: 'test'
+  ...
+# Subtest: Fade-up, blur limitado e respiro dos botões permanecem definidos
+ok 51 - Fade-up, blur limitado e respiro dos botões permanecem definidos
+  ---
+  duration_ms: 0.864497
+  type: 'test'
+  ...
+# (node:8151) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: comparação não modifica os dados nem confunde igualdade com aceite
+ok 52 - comparação não modifica os dados nem confunde igualdade com aceite
+  ---
+  duration_ms: 4.782518
+  type: 'test'
+  ...
+# Subtest: comparação identifica parte, redação, inclusão, remoção e reordenação
+ok 53 - comparação identifica parte, redação, inclusão, remoção e reordenação
+  ---
+  duration_ms: 0.319483
+  type: 'test'
+  ...
+# Subtest: comparar revisões exige ordem e grupo corretos
+ok 54 - comparar revisões exige ordem e grupo corretos
+  ---
+  duration_ms: 1.008334
+  type: 'test'
+  ...
+1..54
+# tests 54
+# suites 0
+# pass 54
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 455.413638

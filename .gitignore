@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.log
+backups/
+# Dados e saídas locais
+clausaris-backup*.json
+clausaris-*.json
+*.pdf
+*.zip
+test-results/
+playwright-report/

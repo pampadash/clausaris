@@ -1,0 +1,146 @@
+
+> clausaris@0.3.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+TAP version 13
+# (node:1508) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: biblioteca com IDs únicos
+ok 1 - biblioteca com IDs únicos
+  ---
+  duration_ms: 3.276366
+  type: 'test'
+  ...
+# Subtest: emissão incompleta bloqueada
+ok 2 - emissão incompleta bloqueada
+  ---
+  duration_ms: 2.745353
+  type: 'test'
+  ...
+# Subtest: emissão não constitui assinatura
+ok 3 - emissão não constitui assinatura
+  ---
+  duration_ms: 1.53393
+  type: 'test'
+  ...
+# Subtest: snapshot e cadeia de revisões
+ok 4 - snapshot e cadeia de revisões
+  ---
+  duration_ms: 0.538625
+  type: 'test'
+  ...
+# Subtest: backup roundtrip
+ok 5 - backup roundtrip
+  ---
+  duration_ms: 1.080925
+  type: 'test'
+  ...
+# Subtest: backup malformado rejeitado
+ok 6 - backup malformado rejeitado
+  ---
+  duration_ms: 0.115545
+  type: 'test'
+  ...
+# Subtest: duplicata de registro rejeitada
+ok 7 - duplicata de registro rejeitada
+  ---
+  duration_ms: 0.702633
+  type: 'test'
+  ...
+# Subtest: revisão adulterada estruturalmente rejeitada
+ok 8 - revisão adulterada estruturalmente rejeitada
+  ---
+  duration_ms: 0.518734
+  type: 'test'
+  ...
+# Subtest: limite de 10 revisões
+ok 9 - limite de 10 revisões
+  ---
+  duration_ms: 5.195468
+  type: 'test'
+  ...
+# Subtest: limite de grupos
+ok 10 - limite de grupos
+  ---
+  duration_ms: 5.412448
+  type: 'test'
+  ...
+# Subtest: campo excedente não aceito
+ok 11 - campo excedente não aceito
+  ---
+  duration_ms: 0.286964
+  type: 'test'
+  ...
+# Subtest: IDs de cláusulas duplicados bloqueiam emissão
+ok 12 - IDs de cláusulas duplicados bloqueiam emissão
+  ---
+  duration_ms: 0.121644
+  type: 'test'
+  ...
+# Subtest: lixeira preserva todas as versões e cadeias
+ok 13 - lixeira preserva todas as versões e cadeias
+  ---
+  duration_ms: 1.304223
+  type: 'test'
+  ...
+# Subtest: lixeira libera vaga; restauração não excede limite
+ok 14 - lixeira libera vaga; restauração não excede limite
+  ---
+  duration_ms: 9.17226
+  type: 'test'
+  ...
+# Subtest: purga exclusiva da lixeira, com novo ID no rascunho relacionado
+ok 15 - purga exclusiva da lixeira, com novo ID no rascunho relacionado
+  ---
+  duration_ms: 0.48261
+  type: 'test'
+  ...
+# Subtest: migração v1 preserva snapshots
+ok 16 - migração v1 preserva snapshots
+  ---
+  duration_ms: 0.33059
+  type: 'test'
+  ...
+# Subtest: grupo dividido é rejeitado
+ok 17 - grupo dividido é rejeitado
+  ---
+  duration_ms: 0.666759
+  type: 'test'
+  ...
+# Subtest: duplicação isola conteúdo e identidade
+ok 18 - duplicação isola conteúdo e identidade
+  ---
+  duration_ms: 0.15858
+  type: 'test'
+  ...
+# Subtest: modelos de todos os tipos são estruturalmente válidos
+ok 19 - modelos de todos os tipos são estruturalmente válidos
+  ---
+  duration_ms: 0.51566
+  type: 'test'
+  ...
+# Subtest: guia cobre cada cláusula uma vez com significado e exemplo
+ok 20 - guia cobre cada cláusula uma vez com significado e exemplo
+  ---
+  duration_ms: 0.116416
+  type: 'test'
+  ...
+# Subtest: paginação limita a dez itens e não perde registros
+ok 21 - paginação limita a dez itens e não perde registros
+  ---
+  duration_ms: 0.295517
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 236.878892
+
+Typecheck isolado: aprovado (modelo, armazenamento, guia e cláusulas).
+Sintaxe TSX: transpilação aprovada; não equivale a typecheck React completo.
+npm ping: EAI_AGAIN registry.npmjs.org; build completo não executado.
