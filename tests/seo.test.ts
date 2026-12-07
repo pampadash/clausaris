@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
+import {pages,parseBase,metadata,prepare} from '../scripts/prepare-site.mjs';
+const fixture='<html><head><title>Anterior</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="velha"></head><body>intacto</body></html>';
+test('SEO: prévia não indexável, sem origem inventada',()=>{const h=metadata(fixture,pages[0],null);assert.match(h,/noindex,nofollow/);assert.doesNotMatch(h,/rel="canonical"|property="og:url"/);assert.match(h,/<body>intacto<\/body>/);assert.equal((h.match(/name="description"/g)||[]).length,1);assert.equal(metadata(h,pages[0],null),h);});
+test('SEO: base HTTPS explícita e caminhos canônicos relativos',()=>{const b=parseBase('https://clausaris.candidato.dev/sub/');assert.match(metadata(fixture,pages[1],b),/https:\/\/clausaris\.candidato\.dev\/sub\/termos\/index\.html/);for(const bad of ['http://site.dev/','https://site.dev/path','https://a:b@site.dev/','https://site.dev/?x=1','https://site.dev/#x','https://example.com/'])assert.throws(()=>parseBase(bad));});
+test('SEO: sitemap vazio, robots de prévia e llms sem dados do usuário',()=>{const dir=mkdtempSync(join(tmpdir(),'clausaris-seo-'));try{for(const p of pages){const f=join(dir,p[0]);mkdirSync(dirname(f),{recursive:true});writeFileSync(f,fixture);}prepare(dir,'');assert.match(readFileSync(join(dir,'robots.txt'),'utf8'),/Disallow: \//);assert.doesNotMatch(readFileSync(join(dir,'sitemap.xml'),'utf8'),/<loc>/);assert.match(readFileSync(join(dir,'llms.txt'),'utf8'),/Prévia/);for(const p of pages)assert.match(readFileSync(join(dir,p[0]),'utf8'),/noindex,nofollow/);}finally{rmSync(dir,{recursive:true,force:true});}});
+test('SEO: produção bloqueada na candidata',()=>{const old=process.env.CLAUSARIS_RELEASE;try{process.env.CLAUSARIS_RELEASE='1';assert.throws(()=>prepare('inexistente',''),/Produção bloqueada/);}finally{if(old===undefined)delete process.env.CLAUSARIS_RELEASE;else process.env.CLAUSARIS_RELEASE=old;}});
