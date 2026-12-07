@@ -1,6 +1,6 @@
 # CLAUSARIS — CONTRATOS E DOCUMENTOS
 
-Versão candidata 1.0.0-rc.1 (prévia não destinada à publicação). Composição documental local, biblioteca de 40 minutas e guia educativo. React, TypeScript, Vite e IndexedDB. Sem backend, conta ou serviço pago. Código proprietário; não publicar esta prévia. Os modelos são minutas sem revisão jurídica profissional.
+Candidato à versão 1.0.0, ainda sem tag ou publicação. O build padrão permanece uma prévia não indexável. Composição documental local, biblioteca de 40 minutas e guia educativo. React, TypeScript, Vite e IndexedDB. Sem backend, conta ou serviço pago. Código proprietário; não publicar esta prévia. Os modelos são minutas sem revisão jurídica profissional.
 
 ## Visualizar no Windows
 
@@ -38,7 +38,7 @@ Homologação Windows: 54/54 testes, TypeScript, build Vite, verificação dos a
 
 ## Governança
 
-Ver `docs/CONTEXTO-IA.md`, `docs/ENGENHARIA.md`, `CHANGELOG.md` e `LICENSE`. Repositório `pampadash/clausaris`, criado e sincronizado, privado durante desenvolvimento e público somente após revisão e autorização de publicação. GitHub Pages condicionado aos termos, sem garantia de disponibilidade ilimitada. Build relativo e prévia noindex. Não versionar dados reais, backups, credenciais ou documentos emitidos. Revisar licenças de dependências e fontes antes do release.
+Ver `docs/CONTEXTO-IA.md`, `docs/ENGENHARIA.md`, `CHANGELOG.md` e `LICENSE`. Repositório `pampadash/clausaris`, criado e sincronizado, privado durante desenvolvimento e público somente após revisão e autorização de publicação. Cloudflare Pages Free por Direct Upload, exclusivamente estático, condicionado à confirmação da conta, origem e condições jurídicas; sem garantia de disponibilidade ilimitada. Build relativo e prévia noindex. Não versionar dados reais, backups, credenciais ou documentos emitidos. Revisar licenças de dependências e fontes antes do release.
 
 ## Homologação 0.12.0
 
