@@ -1,3 +1,9 @@
+## 1.0.0-rc.1 — 07/12/2026
+
+- Prepara candidato estável com versão única no package.json, lockfile e interface; dependências preservadas.
+- SEO de prévia, canonical opcional com URL HTTPS explícita, metadados Open Graph, sitemap vazio e llms.txt; publicação permanece bloqueada.
+- Textos jurídicos e licença aprovados como base, sem vigência antes da confirmação de hospedagem e release. Repositório privado, sem deploy.
+
 ## 0.12.0 — 07/12/2026
 
 - Preparação de homologação real: três PDFs sintéticos com pdfmake, inventário de licenças e CI manual sem deploy.
