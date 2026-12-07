@@ -13,4 +13,8 @@ for(const p of paths){
  for(const dest of paths)assert.ok(legal.includes('href="../'+dest+'/index.html"'),'Link ausente: '+p+' → '+dest);
 }
 for(const p of ['legal.css','favicon.svg','clausaris.svg'])assert.ok(existsSync(new URL('../dist/'+p,import.meta.url)),p+' ausente');
+for(const p of ['index.html',...paths.map(p=>p+'/index.html')]){const page=read(p);assert.match(page,/name="robots" content="noindex,nofollow"/);assert.match(page,/name="description" content="[^"]+"/);assert.match(page,/property="og:title"/);}
+assert.match(read('robots.txt'),/Disallow: \//);
+assert.doesNotMatch(read('sitemap.xml'),/<loc>/);
+assert.match(read('llms.txt'),/CLAUSARIS/);
 console.log('Artefatos estáticos, links e caminhos relativos: OK.');
