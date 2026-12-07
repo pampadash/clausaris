@@ -43,12 +43,13 @@ export function productionConfig(config,version){
 const read=p=>readFileSync(p,'utf8');
 export function staticFiles(dir){
  const list=[];
+ const rootFiles=new Set(['index.html','404.html','clausaris.svg','favicon.svg','favicon-light.svg','favicon-dark.svg','og.png','legal.css','reveal.js','robots.txt','sitemap.xml','llms.txt','third-party-notices.txt','_headers']);
  function walk(folder,prefix=''){
   for(const e of readdirSync(folder,{withFileTypes:true})){
    const p=prefix+e.name;
    if(e.isDirectory())walk(resolve(folder,e.name),p+'/');
    else if(e.isFile()){
-    if(!/^(?:assets\/[^/]+\.(?:js|css|woff2?)|(?:termos|privacidade|cookies)\/index\.html|(?:index|404)\.html|[a-zA-Z0-9-]+\.(?:svg|png|css|js|txt|xml)|_headers)$/.test(p))throw Error('Arquivo inesperado na publicação: '+p);
+    if(!rootFiles.has(p)&&!/^(?:assets\/[A-Za-z0-9_-]+-[A-Za-z0-9_-]{8}\.(?:js|css|woff2?)|(?:termos|privacidade|cookies)\/index\.html)$/.test(p))throw Error('Arquivo inesperado na publicação: '+p);
     if(readFileSync(resolve(folder,e.name)).length>25*1024*1024)throw Error('Arquivo acima do limite de upload: '+p);
     list.push(p);
    }else throw Error('Entrada não regular: '+p);
